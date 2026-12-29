@@ -1,4 +1,3 @@
-notifier/src/workers/emailWorker.ts
 
 import nodemailer from "nodemailer";
 import { Worker } from "bullmq";

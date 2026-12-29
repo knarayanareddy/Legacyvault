@@ -1,4 +1,3 @@
-notifier/src/scheduler.ts
 
 import { prisma } from "./db";
 import { emailQueue } from "./queue";

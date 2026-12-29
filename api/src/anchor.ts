@@ -13,5 +13,5 @@ export const programId = new PublicKey(env.LEGACYVAULT_PROGRAM_ID);
 
 // API never signs; wallet is a dummy
 export const provider = new AnchorProvider(connection, {} as any, { commitment: "confirmed" });
-export const program = new Program(idl as any, programId, provider);
+export const program: any = new Program(idl as any, provider);
 export const withRetry = <T>(fn: (conn: Connection) => Promise<T>) => failover.execute(fn);

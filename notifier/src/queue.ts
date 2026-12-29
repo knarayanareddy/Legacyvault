@@ -1,4 +1,3 @@
-notifier/src/queue.ts
 
 import { Queue } from "bullmq";
 import { env } from "./env";

@@ -5,3 +5,8 @@ target/
 .env
 *.tmp
 *.log
+.env.*
+!.env.example
+*.tsbuildinfo
+.turbo/
+coverage/

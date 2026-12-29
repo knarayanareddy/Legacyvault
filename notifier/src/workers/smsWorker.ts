@@ -1,9 +1,8 @@
-notifier/src/workers/smsWorker.ts
 
 import { Worker } from "bullmq";
 import { env } from "../env";
 
-export function startSmsWorker() {
+export async function startSmsWorker() {
   if (!env.TWILIO_ACCOUNT_SID || !env.TWILIO_AUTH_TOKEN || !env.TWILIO_FROM_NUMBER) {
     console.log("[notifier] Twilio not configured; smsWorker disabled");
     return null;

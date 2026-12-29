@@ -1,4 +1,3 @@
-indexer/src/ingestors/wsLogs.ts
 
 import { connection, programId } from "../anchor";
 import { decodeAnchorEvents } from "../decode";

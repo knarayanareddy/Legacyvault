@@ -1,4 +1,3 @@
-web/src/components/Navbar.tsx
 
 "use client";
 

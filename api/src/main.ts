@@ -15,8 +15,8 @@ async function main() {
   app.use("/v1/vaults", vaultsRouter);
   app.use("/v1/tx", txRouter);
 
-  app.listen(env.API_HTTP_PORT, () => {
-    logger.info({ port: env.API_HTTP_PORT }, "api http listening");
+  app.listen(Number(env.API_HTTP_PORT), env.API_HOST, () => {
+    logger.info({ host: env.API_HOST, port: env.API_HTTP_PORT }, "api http listening");
   });
 }
 

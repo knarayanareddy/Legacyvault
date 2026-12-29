@@ -1,4 +1,3 @@
-indexer/src/anchor.ts
 
 import { AnchorProvider, BorshCoder, Program } from "@coral-xyz/anchor";
 import { Connection, PublicKey } from "@solana/web3.js";
@@ -12,4 +11,4 @@ export const programId = new PublicKey(env.LEGACYVAULT_PROGRAM_ID);
 export const provider = new AnchorProvider(connection, {} as any, { commitment: "confirmed" });
 
 export const coder = new BorshCoder(idl as any);
-export const program = new Program(idl as any, programId, provider);
+export const program: any = new Program(idl as any, provider);

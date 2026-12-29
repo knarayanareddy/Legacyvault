@@ -1,4 +1,3 @@
-web/src/components/WalletProviders.tsx
 
 "use client";
 

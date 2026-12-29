@@ -1,5 +1,3 @@
-web/src/lib/auth.ts
-
 import bs58 from "bs58";
 import { apiFetch } from "./api";
 import { WEB } from "./env";
@@ -13,8 +11,9 @@ export function buildSiwsMessageClient(args: {
   chainId: string;
   nonce: string;
   issuedAt: string;
+  expirationTime?: string;
 }) {
-  return [
+  const lines = [
     `${args.domain} wants you to sign in with your Solana account:`,
     `${args.address}`,
     "",
@@ -25,15 +24,20 @@ export function buildSiwsMessageClient(args: {
     `Chain ID: ${args.chainId}`,
     `Nonce: ${args.nonce}`,
     `Issued At: ${args.issuedAt}`
-  ].join("\n");
+  ];
+  if (args.expirationTime) lines.push(`Expiration Time: ${args.expirationTime}`);
+  return lines.join("\n");
 }
 
 export async function siwsSignIn(args: {
   wallet: { publicKey: any; signMessage: (msg: Uint8Array) => Promise<Uint8Array> };
 }) {
-  const nonceResp = await apiFetch("/v1/auth/nonce", { method: "POST", body: JSON.stringify({}) });
-
   const walletStr = args.wallet.publicKey.toBase58();
+  const nonceResp = await apiFetch("/v1/auth/nonce", {
+    method: "POST",
+    body: JSON.stringify({ wallet: walletStr })
+  });
+
   const statement = "Sign in to LegacyVault to manage your vaults and build transactions.";
 
   const message = buildSiwsMessageClient({
@@ -44,7 +48,8 @@ export async function siwsSignIn(args: {
     version: "1",
     chainId: "solana:devnet",
     nonce: nonceResp.nonce,
-    issuedAt: nonceResp.issuedAt
+    issuedAt: nonceResp.issuedAt,
+    expirationTime: nonceResp.expirationTime
   });
 
   const sigBytes = await args.wallet.signMessage(new TextEncoder().encode(message));
@@ -57,7 +62,8 @@ export async function siwsSignIn(args: {
       message,
       signatureBase58,
       nonce: nonceResp.nonce,
-      issuedAt: nonceResp.issuedAt
+      issuedAt: nonceResp.issuedAt,
+      expirationTime: nonceResp.expirationTime
     })
   });
 
