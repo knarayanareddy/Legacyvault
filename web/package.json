@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "bs58": "^5.0.0",
-    "next": "^14.2.5",
+    "next": "^16.5.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "@solana/web3.js": "^1.95.4",
