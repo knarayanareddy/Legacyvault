@@ -36,6 +36,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
 
+      - name: Generate Prisma client
+        run: pnpm run db:generate
+
+      - name: Build SDK
+        run: pnpm run sdk:build
+
       - name: Typecheck
         run: pnpm run typecheck
 
