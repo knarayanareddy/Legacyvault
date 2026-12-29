@@ -10,7 +10,7 @@
     "@legacyvault/db": "workspace:*",
     "bullmq": "^5.13.0",
     "dotenv": "^16.4.5",
-    "express": "^4.19.2",
+    "express": "^5.3.0",
     "nodemailer": "^6.9.15",
     "twilio": "^5.3.4",
     "zod": "^3.23.8"
@@ -18,7 +18,7 @@
   "devDependencies": {
     "ts-node": "^10.9.2",
     "typescript": "^5.6.3",
-    "@types/express": "^4.17.21",
+    "@types/express": "^5.0.6",
     "@types/node": "^22.9.0",
     "@types/nodemailer": "^6.4.16"
   }
