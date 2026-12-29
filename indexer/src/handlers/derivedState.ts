@@ -209,7 +209,7 @@ export async function applyDerivedStateFromEvents(args: {
   programId: string;
   events: AnchorEvent[];
 }) {
-  await prisma.$transaction(async (tx) => {
+  await prisma.$transaction(async (tx: any) => {
     // Idempotency gate (skip derived-state reapply if we already processed this signature)
     const processed = await tx.processedTx.findUnique({ where: { signature: args.signature } });
     if (processed) return;

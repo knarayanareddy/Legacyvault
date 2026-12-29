@@ -15,7 +15,7 @@ export function useLegacyVault() {
             preflightCommitment: 'processed',
         });
 
-        return new Program(idl as Idl, provider);
+        return new Program(idl as unknown as Idl, provider) as any;
     }, [connection, wallet]);
 
     return {

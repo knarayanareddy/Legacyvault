@@ -1,4 +1,3 @@
-notifier/src/templates/email.ts
 
 export function checkInReminderEmail(args: { wallet: string; vaultPubkey: string; dueIso: string }) {
   return {

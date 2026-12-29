@@ -1,4 +1,3 @@
-indexer/src/main.ts
 
 import express from "express";
 import { env } from "./env";

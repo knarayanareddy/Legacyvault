@@ -1,4 +1,3 @@
-web/src/lib/api.ts
 
 import { WEB } from "./env";
 

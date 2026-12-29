@@ -1,4 +1,3 @@
-web/src/lib/solana.ts
 
 import { Connection } from "@solana/web3.js";
 import { WEB } from "./env";
